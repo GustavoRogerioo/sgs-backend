@@ -1,0 +1,6 @@
+{
+  "type": "postgres",
+  "url": "postgres://sgss:sgss_pwd@localhost:5432/sgssdb",
+  "synchronize": true,
+  "entities": ["src/entities/*.ts"]
+}

@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.pacientesRouter = void 0;
+const express_1 = require("express");
+const auth_1 = require("../middlewares/auth");
+const pacientes_controller_1 = require("../controllers/pacientes.controller");
+exports.pacientesRouter = (0, express_1.Router)();
+const rbac_1 = require("../middlewares/rbac");
+const validate_1 = require("../middlewares/validate");
+const create_paciente_dto_1 = require("../dtos/create-paciente.dto");
+exports.pacientesRouter.post("/", auth_1.requireAuth, (0, rbac_1.allowRoles)(["admin", "professional"]), (0, validate_1.validateDTO)(create_paciente_dto_1.CreatePacienteDTO), pacientes_controller_1.createPaciente);
+exports.pacientesRouter.get("/", auth_1.requireAuth, pacientes_controller_1.listPacientes);
+exports.pacientesRouter.get("/:id", auth_1.requireAuth, pacientes_controller_1.getPaciente);

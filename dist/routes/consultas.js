@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.consultasRouter = void 0;
+const express_1 = require("express");
+const auth_1 = require("../middlewares/auth");
+const consultas_controller_1 = require("../controllers/consultas.controller");
+exports.consultasRouter = (0, express_1.Router)();
+const validate_1 = require("../middlewares/validate");
+const schedule_consulta_dto_1 = require("../dtos/schedule-consulta.dto");
+exports.consultasRouter.post("/", auth_1.requireAuth, (0, validate_1.validateDTO)(schedule_consulta_dto_1.ScheduleConsultaDTO), consultas_controller_1.scheduleConsulta);
+exports.consultasRouter.get("/", auth_1.requireAuth, consultas_controller_1.listConsultas);
